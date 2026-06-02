@@ -1,0 +1,16 @@
+Policy Statement,M365 Control(s),Enforcement Mode,Licensing Dependency,Residual Gap,Notes
+Regulated data must not be shared with external recipients,Purview DLP policy (Exchange + SharePoint + OneDrive),Full,M365 E3/E5 or compliance add-on,Unmanaged personal devices outside MDM,Block + override-with-justification recommended
+Sensitive documents must carry a sensitivity label,Purview sensitivity labels with mandatory labeling,Full,M365 E3/E5,User can pick a lower label without auto-label,Pair with auto-labeling for high-risk SITs
+AI tools must not ingest Highly Confidential content,Sensitivity-label encryption + service-side access,Partial,M365 E5 / E5 Compliance,Content already exported before labeling,Label-then-restrict; validate Copilot honors encryption
+Only managed devices may access corporate data,Conditional Access device compliance grant,Full,Entra ID P1/P2 + Intune,Break-glass accounts excluded by design,Enforce compliant-device requirement per app
+Access to AI services requires MFA,Conditional Access requiring MFA,Full,Entra ID P1,Legacy auth paths if not blocked,Block legacy auth alongside MFA
+Staff must not paste regulated data into web AI tools,Endpoint DLP + Edge browser data controls,Partial,M365 E5 / E5 Compliance + Intune,Non-Edge browsers on unmanaged devices,Combine with MAM browser policy
+External AI connectors must be governed,Defender for Cloud Apps app governance,Partial,Defender for Cloud Apps (E5 / standalone),Shadow IT outside the proxy,Sanction/unsanction apps; monitor OAuth grants
+Sharing of confidential files must be time-bound,SharePoint/OneDrive expiring sharing links,Partial,M365 E3/E5,Already-downloaded copies,Set tenant default link expiry
+Teams meeting recordings must respect classification,Teams meeting policies + sensitivity labels on containers,Partial,M365 E3/E5,Third-party recording tools,Container labels limit guest access
+Personal data exports require justification,DLP with policy tips + audit,Advisory,M365 E3/E5,Relies on user compliance,Use as detective control; review audit logs
+Acceptable-use acknowledgment must be recorded,Entra Terms of Use + Conditional Access,Full,Entra ID P1,Does not control downstream behavior,Gate AI app access on ToU acceptance
+Departed users must lose data access immediately,Joiner-mover-leaver via Entra lifecycle + access reviews,Full,Entra ID P2,Cached offline copies on devices,Pair with Intune retire/wipe
+Generative AI output must not be treated as source of truth,Awareness guidance + labeling of AI-assisted docs,Advisory,None,No technical enforcement,Policy + training control only
+High-risk sign-ins must be challenged or blocked,Conditional Access with Identity Protection risk,Full,Entra ID P2,Requires risk signals to be enabled,Tune risk thresholds to reduce friction
+Confidential sites must not allow anonymous links,SharePoint site-level external sharing controls,Full,M365 E3/E5,Pre-existing anonymous links,Audit and revoke legacy links first
