@@ -118,7 +118,7 @@ ai-policy-to-m365-controls-matrix/
 - Conditional Access design snippets for the identity-related statements
 - A scoring rubric to report overall AUP enforceability as a percentage
 
-## MVP contribution relevance
+## Contribution relevance
 
 This repository is a reusable, public artifact in the **Security** and
 **Microsoft 365 Apps & Services** categories. It converts real AI-governance
