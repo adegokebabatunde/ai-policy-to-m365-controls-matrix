@@ -48,3 +48,15 @@ A matrix full of green `Full` labels that do not survive a pen test destroys
 trust with auditors and leadership. A matrix that openly marks `Partial` and
 `Advisory` rows — and routes their residual gaps to a risk decision — is the
 artifact a mature program actually wants.
+
+## Agent coverage extension
+
+The `agent-coverage/` module uses these modes unchanged and adds two values that
+apply only within that module:
+
+- `None` — no network control acts on an agent workflow step. Stronger than
+  `Advisory`, which still informs or detects.
+- `Not assignable` — coverage has not been established, so no mode is assigned.
+
+This file remains the canonical definition of Full, Partial and Advisory.
+See `agent-coverage/status-vocabulary.md`.
