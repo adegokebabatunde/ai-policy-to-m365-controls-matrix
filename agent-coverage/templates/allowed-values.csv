@@ -1,0 +1,65 @@
+field,value,meaning
+agent_type,Copilot Studio,Agent built and run in Microsoft Copilot Studio
+agent_type,Local agent,Agent running on an endpoint
+agent_type,Third-party,Agent provided by a third party
+agent_type,Custom-built,Internally developed agent not covered above
+agent_type,Unknown,Not yet established
+identity_model,Delegated,Acts with a user's access
+identity_model,Agent identity,Acts with its own identity
+identity_model,Mixed,"Uses both, depending on the action"
+identity_model,Unknown,Not yet established
+mcp_primitive,Tool,MCP tool invocation
+mcp_primitive,Resource,MCP resource access
+mcp_primitive,Prompt,MCP prompt template
+mcp_primitive,N/A,Not an MCP step
+operation_type,Read,Retrieves data
+operation_type,Write,Creates or changes data
+operation_type,Delete,Removes data
+operation_type,Invoke,Calls a tool or function whose effect is not only Read
+operation_type,Unknown,Not yet established
+business_critical,Yes,Meets a criterion in method.md section 1
+business_critical,No,Meets no criterion
+traffic_path,TP-01,Copilot Studio agent traffic
+traffic_path,TP-02,GSA client device (local agents)
+traffic_path,TP-03,Remote MCP from a GSA client device
+traffic_path,TP-04,Local MCP / stdio
+traffic_path,TP-05,Not routed
+traffic_path,Unknown,Not yet established
+transport,HTTPS,HTTPS request
+transport,Streamable HTTP,MCP over streamable HTTP
+transport,SSE,MCP over Server-Sent Events
+transport,stdio,Standard input/output
+transport,Other,Any other transport; describe in notes
+tls_inspection_required,Yes,Inspection on this path depends on TLS inspection
+tls_inspection_required,No,Inspection does not depend on TLS inspection
+tls_inspection_required,N/A,No inspection possible on this path
+coverage_status,Enforced tested,See status-vocabulary.md
+coverage_status,Enforced untested,See status-vocabulary.md
+coverage_status,Acquired not inspected,See status-vocabulary.md
+coverage_status,Not acquired,See status-vocabulary.md
+coverage_status,Unknown,Default; see status-vocabulary.md
+coverage_status,Out of scope,See status-vocabulary.md
+data_protection_status,(same values as coverage_status),"Purview coverage, assessed separately"
+effective_enforcement_mode,Full,Canonical; see ../matrix/enforcement-modes.md
+effective_enforcement_mode,Partial,Canonical; see ../matrix/enforcement-modes.md
+effective_enforcement_mode,Advisory,Canonical; see ../matrix/enforcement-modes.md
+effective_enforcement_mode,None,Module-specific; no network control acts on the step
+effective_enforcement_mode,Not assignable,Module-specific; coverage not established
+gap_type,Not acquired,Traffic does not reach the enforcement point
+gap_type,Unsupported protocol,Traffic reaches it but cannot be inspected
+gap_type,Excluded source,Documented exclusion
+gap_type,Preview limitation,Limitation of a preview capability
+gap_type,Untested,Configured but not tested
+gap_type,Licensing dependency,Entitlement not confirmed
+gap_type,Bypass,Enforced with a known bypass (mode Partial)
+decision,Risk acceptance,Residual risk accepted by the decision role
+decision,Roadmap,Remediation planned; not allowed on business-critical steps for approval
+decision,Block workflow,Workflow not approved while this gap is open
+decision,Pending decision,No decision yet; fails G5
+gap_status,Open,Gap still applies
+gap_status,Closed,Gap removed; closure_ref required
+test_type,Approved,Test of an action that should be allowed
+test_type,Prohibited,Test of an action that should be blocked
+outcome,Approved,All gates pass; no open gaps
+outcome,Approved with recorded exceptions,All gates pass; open gaps decided
+outcome,Not approved,Any gate fails
